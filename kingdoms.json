@@ -1,0 +1,117 @@
+[
+  {
+    "id": "egy",
+    "name": "อียิปต์",
+    "ready": false
+  },
+  {
+    "id": "kus",
+    "name": "คูช",
+    "ready": false
+  },
+  {
+    "id": "ass",
+    "name": "อัสซีเรีย",
+    "ready": false
+  },
+  {
+    "id": "bab",
+    "name": "บาบิโลน",
+    "ready": false
+  },
+  {
+    "id": "uni",
+    "name": "อิสราเอลสมัยรวมราชอาณาจักร",
+    "ready": false
+  },
+  {
+    "id": "israel",
+    "name": "อิสราเอลเหนือ",
+    "ready": false
+  },
+  {
+    "id": "judah",
+    "name": "ยูดาห์",
+    "ready": true
+  },
+  {
+    "id": "arm",
+    "name": "อารัม",
+    "ready": false
+  },
+  {
+    "id": "pho",
+    "name": "ฟินิเซีย",
+    "ready": false
+  },
+  {
+    "id": "phi",
+    "name": "ฟีลิสเตีย",
+    "ready": false
+  },
+  {
+    "id": "moa",
+    "name": "โมอับ",
+    "ready": false
+  },
+  {
+    "id": "amm",
+    "name": "อัมโมน",
+    "ready": false
+  },
+  {
+    "id": "edm",
+    "name": "เอโดม",
+    "ready": false
+  },
+  {
+    "id": "hit",
+    "name": "นีโอฮิตไทต์",
+    "ready": false
+  },
+  {
+    "id": "ela",
+    "name": "เอลาม",
+    "ready": false
+  },
+  {
+    "id": "med",
+    "name": "มีเดีย",
+    "ready": false
+  },
+  {
+    "id": "per",
+    "name": "เปอร์เซีย",
+    "ready": false
+  },
+  {
+    "id": "mac",
+    "name": "มาซิโดเนีย",
+    "ready": false
+  },
+  {
+    "id": "pto",
+    "name": "ปโตเลมี",
+    "ready": false
+  },
+  {
+    "id": "sel",
+    "name": "เซลูซิด",
+    "ready": false
+  },
+  {
+    "id": "has",
+    "name": "ฮัสโมเนียน",
+    "ready": false
+  },
+  {
+    "id": "her",
+    "name": "เฮโรเดียน",
+    "ready": false
+  },
+  {
+    "id": "rom",
+    "name": "โรม",
+    "ready": false
+  }
+]
