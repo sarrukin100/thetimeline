@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.2</title>
+<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.3</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,9 +20,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Palmyrene&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Syriac&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Samaritan&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&amp;display=swap">
 <style>
+/* Optional locally hosted scholarly fonts */
+@font-face{font-family:TimelineAssurbanipal;src:local("Assurbanipal"),url("fonts/Assurbanipal.ttf") format("truetype");font-display:swap;unicode-range:U+12000-1254F;}
+@font-face{font-family:TimelineHebrew;src:local("SBL Hebrew"),url("fonts/SBL_Hebrew.ttf") format("truetype");font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F;}
+@font-face{font-family:TimelineGreek;src:local("SBL Greek"),url("fonts/SBL_Greek.ttf") format("truetype");font-display:swap;unicode-range:U+0370-03FF,U+1F00-1FFF;}
+@font-face{font-family:TimelineBisitun;src:local("Bisitun"),url("fonts/Bisitun.ttf") format("truetype");font-display:swap;unicode-range:U+103A0-103DF;}
+
 *{box-sizing:border-box}
-body{margin:0;background:#f5f3ee;color:#253747;font:16px system-ui,Tahoma,"Noto Sans Phoenician","Noto Sans Hebrew","Noto Sans Imperial Aramaic","Noto Sans Cuneiform","Noto Sans Egyptian Hieroglyphs","Noto Sans Ugaritic","Noto Sans Old Persian","Noto Sans Old South Arabian","Noto Sans Old North Arabian","Noto Sans Nabataean","Noto Sans Palmyrene","Noto Sans Syriac","Noto Sans Samaritan",sans-serif;line-height:1.6}
+body{margin:0;background:#f5f3ee;color:#253747;font:16px TimelineAssurbanipal,TimelineHebrew,TimelineGreek,TimelineBisitun,"Sarabun","Noto Sans Phoenician","Noto Sans Hebrew","Noto Sans Imperial Aramaic","Noto Sans Cuneiform","Noto Sans Egyptian Hieroglyphs","Noto Sans Ugaritic","Noto Sans Old Persian","Noto Sans Old South Arabian","Noto Sans Old North Arabian","Noto Sans Nabataean","Noto Sans Palmyrene","Noto Sans Syriac","Noto Sans Samaritan",system-ui,Tahoma,sans-serif;line-height:1.6}
 header{background:#192e40;color:white;padding:28px 5vw}
 header small{color:#e4c58c;letter-spacing:2px}
 h1{margin:8px 0}
@@ -153,7 +160,7 @@ hr{
 <body>
 
 <header>
-<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.2</small>
+<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.3</small>
 <h1>The Timeline - ยุคสมัยในพระคัมภีร์</h1>
 <div id="subtitle"></div>
 </header>
