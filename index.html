@@ -3,11 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.1</title>
+<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.2</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Phoenician&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Imperial+Aramaic&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Cuneiform&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ugaritic&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Old+Persian&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Old+South+Arabian&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Old+North+Arabian&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Nabataean&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Palmyrene&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Syriac&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Samaritan&amp;display=swap">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f3ee;color:#253747;font:16px system-ui,Tahoma,sans-serif;line-height:1.6}
+body{margin:0;background:#f5f3ee;color:#253747;font:16px system-ui,Tahoma,"Noto Sans Phoenician","Noto Sans Hebrew","Noto Sans Imperial Aramaic","Noto Sans Cuneiform","Noto Sans Egyptian Hieroglyphs","Noto Sans Ugaritic","Noto Sans Old Persian","Noto Sans Old South Arabian","Noto Sans Old North Arabian","Noto Sans Nabataean","Noto Sans Palmyrene","Noto Sans Syriac","Noto Sans Samaritan",sans-serif;line-height:1.6}
 header{background:#192e40;color:white;padding:28px 5vw}
 header small{color:#e4c58c;letter-spacing:2px}
 h1{margin:8px 0}
@@ -118,13 +133,27 @@ hr{
     padding:10px 6px;
   }
 }
+
+/* Article tables */
+.articleTableWrap{overflow-x:auto;max-width:100%;margin:1em 0;border:1px solid #dedbd2;border-radius:8px}
+.articleTable{border-collapse:collapse;width:100%;line-height:1.7;direction:ltr}
+.articleTable th,.articleTable td{padding:9px 14px;border-bottom:1px solid #dedbd2;border-right:1px solid #dedbd2;vertical-align:middle;white-space:pre-wrap;overflow-wrap:anywhere}
+.articleTable th{background:#192e40;color:white;font-weight:700}
+.articleTable th strong{color:inherit}
+.articleTable tbody tr:nth-child(even){background:#f5f3ee}
+.articleTable tr:last-child td{border-bottom:0}
+.articleTable th:last-child,.articleTable td:last-child{border-right:0}
+.articleTable .alignCenter{text-align:center}
+.articleTable .alignRight{text-align:right}
+.articleTable .alignLeft{text-align:left}
+
 </style>
 </head>
 
 <body>
 
 <header>
-<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.1</small>
+<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.2</small>
 <h1>The Timeline - ยุคสมัยในพระคัมภีร์</h1>
 <div id="subtitle"></div>
 </header>
@@ -814,15 +843,41 @@ function inlineFormat(value){
     (_,bold,italic)=>bold!==undefined?`<strong>${bold}</strong>`:`<em>${italic}</em>`);
 }
 
+function tableCells(line){
+  let text=line.trim();
+  if(!text.includes("|"))return null;
+  if(text.startsWith("|"))text=text.slice(1);
+  if(text.endsWith("|")&&!text.endsWith("\\|"))text=text.slice(0,-1);
+  return text.split(/(?<!\\)\|/).map(cell=>cell.trim().replace(/\\\|/g,"|"));
+}
+
 function articleText(value){
-  let gap=false;
-  return String(value??"").replace(/\r\n?/g,"\n").split("\n").map(line=>{
-    if(!line.trim()){gap=true;return "";}
+  const lines=String(value??"").replace(/\r\n?/g,"\n").split("\n");
+  let gap=false,out=[];
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i];
+    if(!line.trim()){gap=true;continue;}
+    const head=tableCells(line), sep=tableCells(lines[i+1]||"");
+    if(head&&sep&&head.length===sep.length&&sep.every(c=>/^:?-{3,}:?$/.test(c))){
+      const align=sep.map(c=>c.endsWith(":")?(c.startsWith(":")?"alignCenter":"alignRight"):"alignLeft");
+      const row=(cells,tag)=>`<tr>${head.map((_,j)=>`<${tag} class="${align[j]}"${tag==="th"?' scope="col"':''}><bdi dir="auto">${inlineFormat(cells[j]||"")}</bdi></${tag}>`).join("")}</tr>`;
+      let rows=[];
+      i+=2;
+      while(i<lines.length&&lines[i].trim()){
+        const cells=tableCells(lines[i]);
+        if(!cells||cells.length!==head.length)break;
+        rows.push(row(cells,"td"));i++;
+      }
+      i--;
+      out.push(`<div class="articleTableWrap" tabindex="0" role="region" aria-label="ตารางข้อมูล"><table class="articleTable"><thead>${row(head,"th")}</thead><tbody>${rows.join("")}</tbody></table></div>`);
+      gap=false;continue;
+    }
     const heading=/^\s*\*\*[^*]+\*\*\s*$/.test(line);
     const cls=[heading?"subheading":"",gap?"paragraphGap":""].filter(Boolean).join(" ");
     gap=false;
-    return `<p class="${cls}">${inlineFormat(line)}</p>`;
-  }).join("");
+    out.push(`<p class="${cls}">${inlineFormat(line)}</p>`);
+  }
+  return out.join("");
 }
 
 function articleRows(rows){
