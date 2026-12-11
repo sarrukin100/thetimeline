@@ -1,10 +1,9 @@
-
 <!doctype html>
 <html lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.0</title>
+<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.1</title>
 
 <style>
 *{box-sizing:border-box}
@@ -81,11 +80,19 @@ svg a:hover text{text-decoration:underline}
   margin:0 0 8px;
   color:#192e40;
 }
-.articleEntry p{
+.articleEntry p, .recordText p{
   white-space:pre-wrap;
   overflow-wrap:anywhere;
-  margin:0;
+  text-align:justify;
+  text-align-last:start;
+  line-height:1.8;
+  margin:0 0 .35em;
 }
+.articleEntry strong, .recordText strong{font-weight:700;color:#192e40}
+.articleEntry .subheading, .recordText .subheading{margin-top:1em;text-align:start}
+.articleEntry .paragraphGap, .recordText .paragraphGap{margin-top:1em}
+.recordText{margin:1em 0}
+.articleEntry p.muted{text-align:start}
 .articleEntry img{
   margin-top:12px;
 }
@@ -117,7 +124,7 @@ hr{
 <body>
 
 <header>
-<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.0</small>
+<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.1</small>
 <h1>The Timeline - ยุคสมัยในพระคัมภีร์</h1>
 <div id="subtitle"></div>
 </header>
@@ -802,6 +809,22 @@ function overviewOrder(r){
   return 50;
 }
 
+function inlineFormat(value){
+  return esc(value).replace(/\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g,
+    (_,bold,italic)=>bold!==undefined?`<strong>${bold}</strong>`:`<em>${italic}</em>`);
+}
+
+function articleText(value){
+  let gap=false;
+  return String(value??"").replace(/\r\n?/g,"\n").split("\n").map(line=>{
+    if(!line.trim()){gap=true;return "";}
+    const heading=/^\s*\*\*[^*]+\*\*\s*$/.test(line);
+    const cls=[heading?"subheading":"",gap?"paragraphGap":""].filter(Boolean).join(" ");
+    gap=false;
+    return `<p class="${cls}">${inlineFormat(line)}</p>`;
+  }).join("");
+}
+
 function articleRows(rows){
 
   if(!rows.length){
@@ -814,7 +837,7 @@ function articleRows(rows){
 
       <h3>${esc(r.v[0])}</h3>
 
-      <p>${esc(r.v[1])}</p>
+      ${articleText(r.v[1])}
 
       ${r.image&&safeURL(r.image)?`
 
@@ -953,19 +976,19 @@ function recordDetail(id,t,rid,r){
 
     r.v.map((v,i)=>`
 
-      <p>
+      <div class="recordText">
 
         <b>${esc(F[t]?.[i]||"ข้อมูล")}</b>:
 
-        <span style="white-space:pre-wrap">${esc(
+        ${articleText(
           t==="k"&&[2,3].includes(i)
             ?(String(v??"").trim()&&Number.isFinite(+v)&&+v!==0
               ?year(+v)
               :v||"?")
             :v
-        )}</span>
+        )}
 
-      </p>
+      </div>
 
     `).join("")
 
