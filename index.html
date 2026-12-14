@@ -1366,4 +1366,333 @@ init();
 </script>
 
 </body>
+  <!-- =====================================
+     KING NAVIGATION — V3.6.4
+===================================== -->
+
+<style>
+
+.kingRecordNav{
+  display:grid;
+  grid-template-columns:
+    minmax(0,1fr)
+    minmax(110px,.65fr)
+    minmax(0,1fr);
+  gap:12px;
+  margin-top:30px;
+  padding-top:22px;
+  border-top:1px solid #dedbd2;
+}
+
+.kingRecordNav a,
+.kingRecordNav .kingNavDisabled{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:95px;
+  padding:14px 16px;
+  border:1px solid #dedbd2;
+  border-radius:9px;
+  background:#f5f3ee;
+  text-decoration:none;
+  color:#192e40;
+  overflow-wrap:anywhere;
+  transition:background .15s,
+             border-color .15s;
+}
+
+.kingRecordNav a:hover{
+  background:#e8e2d4;
+  border-color:#987447;
+}
+
+.kingRecordNav a:focus-visible{
+  outline:2px solid #987447;
+  outline-offset:3px;
+}
+
+.kingRecordNav .kingNavLabel{
+  font-size:13px;
+  color:#66727b;
+  margin-bottom:5px;
+}
+
+.kingRecordNav .kingNavName{
+  font-size:18px;
+  font-weight:700;
+  line-height:1.5;
+}
+
+.kingRecordNav .kingNavEnglish{
+  font-size:13px;
+  color:#66727b;
+}
+
+.kingRecordNav .kingNavPrev{
+  text-align:left;
+  align-items:flex-start;
+}
+
+.kingRecordNav .kingNavNext{
+  text-align:right;
+  align-items:flex-end;
+}
+
+.kingRecordNav .kingNavHome{
+  background:#192e40;
+  border-color:#192e40;
+  color:white;
+  text-align:center;
+  align-items:center;
+}
+
+.kingRecordNav .kingNavHome:hover{
+  background:#304b60;
+  border-color:#304b60;
+}
+
+.kingRecordNav .kingNavHome .kingNavLabel{
+  color:#e4c58c;
+}
+
+.kingRecordNav .kingNavHome .kingNavEnglish{
+  color:#e4c58c;
+}
+
+.kingRecordNav .kingNavDisabled{
+  opacity:.45;
+  cursor:default;
+}
+
+@media(max-width:700px){
+
+  .kingRecordNav{
+    grid-template-columns:
+      repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+
+  .kingRecordNav .kingNavHome{
+    grid-column:1 / -1;
+    grid-row:2;
+    min-height:65px;
+  }
+
+  .kingRecordNav a,
+  .kingRecordNav .kingNavDisabled{
+    padding:12px;
+  }
+
+  .kingRecordNav .kingNavName{
+    font-size:16px;
+  }
+
+  .kingRecordNav .kingNavLabel,
+  .kingRecordNav .kingNavEnglish{
+    font-size:12px;
+  }
+
+}
+
+</style>
+
+<script>
+
+/* =====================================
+   ระบบนำทางกษัตริย์องค์ก่อนหน้า
+   และกษัตริย์องค์ถัดไป
+===================================== */
+
+function kingRecordNavigation(id,rid){
+
+  const w=world[id];
+
+  if(!w || !Array.isArray(w.records.k)){
+    return "";
+  }
+
+  const kings=w.records.k;
+
+  const index=kings.findIndex(
+    r=>r.id===rid
+  );
+
+  if(index<0)return "";
+
+  const previous=kings[index-1]||null;
+  const next=kings[index+1]||null;
+
+  const previousButton=previous?`
+
+    <a class="kingNavPrev"
+       href="#${esc(id)}/k/${esc(previous.id)}"
+       rel="prev">
+
+      <span class="kingNavLabel">
+        ← กษัตริย์องค์ก่อนหน้า
+      </span>
+
+      <span class="kingNavName">
+        ${esc(title("k",previous))}
+      </span>
+
+      <span class="kingNavEnglish">
+        ${esc(previous.v[1]||"")}
+      </span>
+
+    </a>
+
+  `:`
+
+    <div class="kingNavPrev kingNavDisabled">
+
+      <span class="kingNavLabel">
+        ← กษัตริย์องค์ก่อนหน้า
+      </span>
+
+      <span class="kingNavName">
+        ไม่มีข้อมูลก่อนหน้า
+      </span>
+
+    </div>
+
+  `;
+
+  const nextButton=next?`
+
+    <a class="kingNavNext"
+       href="#${esc(id)}/k/${esc(next.id)}"
+       rel="next">
+
+      <span class="kingNavLabel">
+        กษัตริย์องค์ถัดไป →
+      </span>
+
+      <span class="kingNavName">
+        ${esc(title("k",next))}
+      </span>
+
+      <span class="kingNavEnglish">
+        ${esc(next.v[1]||"")}
+      </span>
+
+    </a>
+
+  `:`
+
+    <div class="kingNavNext kingNavDisabled">
+
+      <span class="kingNavLabel">
+        กษัตริย์องค์ถัดไป →
+      </span>
+
+      <span class="kingNavName">
+        ไม่มีข้อมูลถัดไป
+      </span>
+
+    </div>
+
+  `;
+
+  return `
+
+    <nav class="kingRecordNav"
+         aria-label="ลำดับกษัตริย์">
+
+      ${previousButton}
+
+      <a class="kingNavHome"
+         href="#${esc(id)}">
+
+        <span class="kingNavLabel">
+          ↑ กลับสู่อาณาจักร
+        </span>
+
+        <span class="kingNavName">
+          ${esc(w.name)}
+        </span>
+
+        <span class="kingNavEnglish">
+          ไทม์ไลน์
+        </span>
+
+      </a>
+
+      ${nextButton}
+
+    </nav>
+
+  `;
+
+}
+
+
+/* =====================================
+   เชื่อมระบบใหม่กับหน้า King เดิม
+===================================== */
+
+const originalRecordDetail=recordDetail;
+
+recordDetail=function(id,t,rid,r){
+
+  const content=originalRecordDetail(
+    id,t,rid,r
+  );
+
+  if(t!=="k")return content;
+
+  return content.replace(
+    /<\/section>\s*$/,
+    ()=>kingRecordNavigation(id,rid)
+      +"</section>"
+  );
+
+};
+
+
+/* =====================================
+   เลื่อนขึ้นด้านบนเมื่อเปลี่ยนหน้า
+===================================== */
+
+window.addEventListener("hashchange",()=>{
+
+  const [id,t,rid]=
+    location.hash.slice(1).split("/");
+
+  if(world[id]&&t==="k"&&rid){
+
+    window.scrollTo({
+      top:0,
+      left:0,
+      behavior:"instant"
+    });
+
+  }
+
+});
+
+
+/* =====================================
+   อัปเดตเลขเวอร์ชัน
+===================================== */
+
+document.title=document.title.replace(
+  "V3.6.3",
+  "V3.6.4"
+);
+
+const versionHeader=
+  document.querySelector("header small");
+
+if(versionHeader){
+
+  versionHeader.textContent=
+    versionHeader.textContent.replace(
+      "V3.6.3",
+      "V3.6.4"
+    );
+
+}
+
+</script>
 </html>
