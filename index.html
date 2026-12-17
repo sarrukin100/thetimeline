@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.5</title>
+<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.6</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,13 +159,19 @@ hr{
 .articleTable .alignRight{text-align:right}
 .articleTable .alignLeft{text-align:left}
 
+
+.articleFigure{margin:1.4em auto;text-align:center;max-width:100%}
+.articleFigure a{display:inline-block;background:none;max-width:100%}
+.articleFigure img{display:block;max-width:100%;max-height:650px;width:auto;height:auto;margin:0 auto;object-fit:contain;cursor:zoom-in}
+.articleFigure figcaption{margin-top:8px;font-size:14px;color:#66727b;white-space:pre-wrap;overflow-wrap:anywhere}
+
 </style>
 </head>
 
 <body>
 
 <header>
-<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.5</small>
+<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.6</small>
 <h1>The Timeline - ยุคสมัยในพระคัมภีร์</h1>
 <div id="subtitle"></div>
 </header>
@@ -869,6 +875,14 @@ function markdownArticleText(value){
   for(let i=0;i<lines.length;i++){
     const line=lines[i];
     if(!line.trim()){gap=true;continue;}
+    const image=line.trim().match(/^!\[([^\]]*)\]\(\s*([^\s)]+)(?:\s+"([^"]*)")?\s*\)$/);
+    if(image){
+      const url=safeURL(image[2]);
+      if(url){
+        out.push(`<figure class="articleFigure"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(url)}" alt="${esc(image[1])}" loading="lazy"></a>${image[1]||image[3]?`<figcaption>${inlineFormat(image[1])}${image[3]?`<br>${esc(image[3])}`:""}</figcaption>`:""}</figure>`);
+        gap=false;continue;
+      }
+    }
     const head=tableCells(line), sep=tableCells(lines[i+1]||"");
     if(head&&sep&&head.length===sep.length&&sep.every(c=>/^:?-{3,}:?$/.test(c))){
       const align=sep.map(c=>c.endsWith(":")?(c.startsWith(":")?"alignCenter":"alignRight"):"alignLeft");
@@ -1404,9 +1418,9 @@ init();
 
 </script>
 
-</body>
+
   <!-- =====================================
-     KING NAVIGATION — V3.6.5
+     KING NAVIGATION — V3.6.6
 ===================================== -->
 
 <style>
@@ -1716,8 +1730,8 @@ window.addEventListener("hashchange",()=>{
 ===================================== */
 
 document.title=document.title.replace(
-  "V3.6.5",
-  "V3.6.5"
+  "V3.6.6",
+  "V3.6.6"
 );
 
 const versionHeader=
@@ -1727,11 +1741,12 @@ if(versionHeader){
 
   versionHeader.textContent=
     versionHeader.textContent.replace(
-      "V3.6.5",
-      "V3.6.5"
+      "V3.6.6",
+      "V3.6.6"
     );
 
 }
 
 </script>
+</body>
 </html>
