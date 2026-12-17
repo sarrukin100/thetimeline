@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.3</title>
+<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.5</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -142,6 +142,11 @@ hr{
 }
 
 /* Article tables */
+.inscriptionTable{table-layout:fixed}
+.inscriptionTable th{text-align:center}
+.inscriptionTable td{overflow-wrap:anywhere;word-break:break-word}
+.inscriptionTable tr:nth-child(2) td{font-size:1.15em;line-height:1.9}
+
 .articleTableWrap{overflow-x:auto;max-width:100%;margin:1em 0;border:1px solid #dedbd2;border-radius:8px}
 .articleTable{border-collapse:collapse;width:100%;line-height:1.7;direction:ltr}
 .articleTable th,.articleTable td{padding:9px 14px;border-bottom:1px solid #dedbd2;border-right:1px solid #dedbd2;vertical-align:middle;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -160,7 +165,7 @@ hr{
 <body>
 
 <header>
-<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.3</small>
+<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.5</small>
 <h1>The Timeline - ยุคสมัยในพระคัมภีร์</h1>
 <div id="subtitle"></div>
 </header>
@@ -858,7 +863,7 @@ function tableCells(line){
   return text.split(/(?<!\\)\|/).map(cell=>cell.trim().replace(/\\\|/g,"|"));
 }
 
-function articleText(value){
+function markdownArticleText(value){
   const lines=String(value??"").replace(/\r\n?/g,"\n").split("\n");
   let gap=false,out=[];
   for(let i=0;i<lines.length;i++){
@@ -885,6 +890,40 @@ function articleText(value){
     out.push(`<p class="${cls}">${inlineFormat(line)}</p>`);
   }
   return out.join("");
+}
+
+function safeArticleTable(raw){
+  const allowed=new Set(['TABLE','THEAD','TBODY','TFOOT','TR','TH','TD','I','EM','B','STRONG','SUP','SUB','BR','BDI']);
+  const parsed=new DOMParser().parseFromString(raw,'text/html');
+  const table=parsed.querySelector('table');
+  if(!table)return markdownArticleText(raw);
+  function clean(node){
+    if(node.nodeType===3)return esc(node.textContent);
+    if(node.nodeType!==1||!allowed.has(node.tagName))return '';
+    const tag=node.tagName.toLowerCase();
+    let attrs=tag==='table'?' class="articleTable inscriptionTable"':'';
+    if(tag==='td'||tag==='th'){
+      for(const key of ['colspan','rowspan']){
+        const n=node.getAttribute(key);
+        if(n&&/^\d{1,2}$/.test(n)&&+n>=1&&+n<=50)attrs+=` ${key}="${+n}"`;
+      }
+    }
+    if(tag==='br')return '<br>';
+    return `<${tag}${attrs}>${Array.from(node.childNodes,clean).join('')}</${tag}>`;
+  }
+  return `<div class="articleTableWrap" tabindex="0" role="region" aria-label="ตารางข้อมูล">${clean(table)}</div>`;
+}
+
+function articleText(value){
+  const text=String(value??'');
+  const pattern=/<table\b[^>]*>[\s\S]*?<\/table\s*>/gi;
+  let out='',last=0;
+  for(const match of text.matchAll(pattern)){
+    out+=markdownArticleText(text.slice(last,match.index));
+    out+=safeArticleTable(match[0]);
+    last=match.index+match[0].length;
+  }
+  return out+markdownArticleText(text.slice(last));
 }
 
 function articleRows(rows){
@@ -1367,7 +1406,7 @@ init();
 
 </body>
   <!-- =====================================
-     KING NAVIGATION — V3.6.4
+     KING NAVIGATION — V3.6.5
 ===================================== -->
 
 <style>
@@ -1677,8 +1716,8 @@ window.addEventListener("hashchange",()=>{
 ===================================== */
 
 document.title=document.title.replace(
-  "V3.6.3",
-  "V3.6.4"
+  "V3.6.5",
+  "V3.6.5"
 );
 
 const versionHeader=
@@ -1688,8 +1727,8 @@ if(versionHeader){
 
   versionHeader.textContent=
     versionHeader.textContent.replace(
-      "V3.6.3",
-      "V3.6.4"
+      "V3.6.5",
+      "V3.6.5"
     );
 
 }
