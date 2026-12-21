@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.7</title>
+<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.8</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -172,13 +172,23 @@ hr{
 .articleFigure img{display:block;max-width:100%;max-height:650px;width:auto;height:auto;margin:0 auto;object-fit:contain;cursor:zoom-in}
 .articleFigure figcaption{margin-top:8px;font-size:14px;color:#66727b;white-space:pre-wrap;overflow-wrap:anywhere}
 
+
+.feedbackPanel{background:#faf9f6;border-color:#dedbd2}
+.feedbackPanel h2{font-size:20px;color:#192e40;margin-bottom:8px}
+.feedbackActions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.feedbackButton{display:inline-block;padding:9px 13px;border:1px solid #c7cdd0;border-radius:7px;background:white;text-decoration:none}
+.feedbackButton.primary{background:#192e40;color:white;border-color:#192e40}
+.feedbackButton.primary:hover{background:#304b60}
+.contactFrame{display:block;width:100%;height:1500px;border:0;margin-top:18px;background:#fff}
+.feedbackURL{width:100%;margin:8px 0;overflow-wrap:anywhere}
+
 </style>
 </head>
 
 <body>
 
 <header>
-<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.7</small>
+<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.8</small>
 <h1>The Timeline - ยุคสมัยในพระคัมภีร์</h1>
 <div id="subtitle"></div>
 </header>
@@ -1140,6 +1150,30 @@ function recordDetail(id,t,rid,r){
    ระบบแสดงผลหน้าเว็บไซต์
 ===================================== */
 
+const contactFormURL="https://docs.google.com/forms/d/e/1FAIpQLSduMxivP9gZAp257Ei76_xIWCRR3F8sQshZ_KTsOWBaQa-mFw/viewform";
+let feedbackSource="";
+function feedbackPanel(){
+  return `<section class="feedbackPanel">
+    <h2>พบข้อผิดพลาดหรือมีข้อเสนอแนะหรือไม่?</h2>
+    <p>ร่วมปรับปรุงข้อมูลให้ถูกต้องและสมบูรณ์ยิ่งขึ้น เพื่อถวายเกียรติแด่พระเจ้าสูงสุด</p>
+    <div class="feedbackActions">
+      <a class="feedbackButton primary" href="#contact" onclick="feedbackSource=location.href">แจ้งข้อผิดพลาดหรือเสนอแนะข้อมูล</a>
+      <button type="button" onclick="copyFeedbackURL(location.href,this)">คัดลอก URL หน้านี้</button>
+    </div></section>`;
+}
+async function copyFeedbackURL(value,button){
+  try{await navigator.clipboard.writeText(value);button.textContent="คัดลอกแล้ว";}
+  catch(e){window.prompt("คัดลอก URL นี้",value);}
+}
+function contactPage(){
+  return sec("ติดต่อคณะผู้จัดทำ",`
+    <p>โครงการ The Timeline – ยุคสมัยในพระคัมภีร์ ยินดีรับฟังความคิดเห็น ข้อเสนอแนะ ตลอดจนข้อมูลและหลักฐานทางวิชาการเพิ่มเติมจากผู้อ่านทุกท่าน เพื่อร่วมกันปรับปรุงและพัฒนาเนื้อหาให้มีความถูกต้อง ครบถ้วน และน่าเชื่อถือยิ่งขึ้น เพื่อถวายเกียรติแด่พระเจ้าสูงสุด</p>
+    ${feedbackSource?`<label for="feedbackURL">URL หน้าเนื้อหาที่ท่านต้องการแจ้ง (คัดลอกไปกรอกในแบบฟอร์ม)</label><input class="feedbackURL" id="feedbackURL" readonly value="${esc(feedbackSource)}"><button type="button" onclick="copyFeedbackURL(document.getElementById('feedbackURL').value,this)">คัดลอก URL</button>`:""}
+    <p><a class="feedbackButton" href="${contactFormURL}" target="_blank" rel="noopener noreferrer">เปิด Google Forms ในหน้าต่างใหม่</a></p>
+    <iframe class="contactFrame" title="แบบฟอร์มติดต่อคณะผู้จัดทำ The Timeline" src="${contactFormURL}?embedded=true" loading="lazy"></iframe>
+  `);
+}
+
 function render(){
 
   let [id,t,rid]=location.hash.slice(1).split("/");
@@ -1153,6 +1187,7 @@ function render(){
       <a href="#compare">เปรียบเทียบไทม์ไลน์</a>
 
       <a href="./about/">เกี่ยวกับโครงการและผู้จัดทำ</a>
+      <a href="#contact" onclick="feedbackSource=''" ${id==="contact"?'aria-current="page"':""}>ติดต่อคณะผู้จัดทำ</a>
 
     </nav>
 
@@ -1170,7 +1205,9 @@ function render(){
 
   /* หน้าเปรียบเทียบ */
 
-  if(id==="compare"){
+  if(id==="contact"){
+    b=contactPage();
+  }else if(id==="compare"){
 
     b=sec(
 
@@ -1372,7 +1409,7 @@ function render(){
 
   }
 
-  $("main").innerHTML=nav+b;
+  $("main").innerHTML=nav+b+(id==="contact"?"":feedbackPanel());
 
   /* ระบบค้นหาทุกอาณาจักร */
 
@@ -1431,7 +1468,7 @@ init();
 
 
   <!-- =====================================
-     KING NAVIGATION — V3.6.7
+     KING NAVIGATION — V3.6.8
 ===================================== -->
 
 <style>
@@ -1723,7 +1760,7 @@ window.addEventListener("hashchange",()=>{
   const [id,t,rid]=
     location.hash.slice(1).split("/");
 
-  if(world[id]&&t==="k"&&rid){
+  if(id==="contact"||(world[id]&&t==="k"&&rid)){
 
     window.scrollTo({
       top:0,
@@ -1741,8 +1778,8 @@ window.addEventListener("hashchange",()=>{
 ===================================== */
 
 document.title=document.title.replace(
-  "V3.6.7",
-  "V3.6.7"
+  "V3.6.8",
+  "V3.6.8"
 );
 
 const versionHeader=
@@ -1752,8 +1789,8 @@ if(versionHeader){
 
   versionHeader.textContent=
     versionHeader.textContent.replace(
-      "V3.6.7",
-      "V3.6.7"
+      "V3.6.8",
+      "V3.6.8"
     );
 
 }
