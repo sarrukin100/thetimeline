@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.6</title>
+<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.7</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,6 +150,13 @@ hr{
 .articleTableWrap{overflow-x:auto;max-width:100%;margin:1em 0;border:1px solid #dedbd2;border-radius:8px}
 .articleTable{border-collapse:collapse;width:100%;line-height:1.7;direction:ltr}
 .articleTable th,.articleTable td{padding:9px 14px;border-bottom:1px solid #dedbd2;border-right:1px solid #dedbd2;vertical-align:middle;white-space:pre-wrap;overflow-wrap:anywhere}
+.articleTable th,.articleTable td{font-size:16px}
+.inscriptionTable tr:nth-child(2) td{font-size:1.15em}
+.bibleReferenceTable{table-layout:fixed}
+.bibleReferenceTable th:first-child{width:25%}
+.bibleReferenceTable th:last-child{width:75%}
+.bibleReferenceTable th{text-align:center}
+.bibleReferenceTable td{font-size:16px;line-height:1.7;word-break:normal}
 .articleTable th{background:#192e40;color:white;font-weight:700}
 .articleTable th strong{color:inherit}
 .articleTable tbody tr:nth-child(even){background:#f5f3ee}
@@ -171,7 +178,7 @@ hr{
 <body>
 
 <header>
-<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.6</small>
+<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.7</small>
 <h1>The Timeline - ยุคสมัยในพระคัมภีร์</h1>
 <div id="subtitle"></div>
 </header>
@@ -911,11 +918,15 @@ function safeArticleTable(raw){
   const parsed=new DOMParser().parseFromString(raw,'text/html');
   const table=parsed.querySelector('table');
   if(!table)return markdownArticleText(raw);
+  const firstRow=table.rows[0];
+  const isReference=firstRow?.cells.length===2 && firstRow.cells[0].textContent.trim()==="เล่ม" && firstRow.cells[1].textContent.trim()==="บทและข้อ";
+  const isInscription=Array.from(table.rows).some(row=>Array.from(row.cells).some(cell=>cell.colSpan>1)) && !isReference;
+  const tableClass="articleTable"+(isReference?" bibleReferenceTable":isInscription?" inscriptionTable":"");
   function clean(node){
     if(node.nodeType===3)return esc(node.textContent);
     if(node.nodeType!==1||!allowed.has(node.tagName))return '';
     const tag=node.tagName.toLowerCase();
-    let attrs=tag==='table'?' class="articleTable inscriptionTable"':'';
+    let attrs=tag==='table'?` class="${tableClass}"`:'';
     if(tag==='td'||tag==='th'){
       for(const key of ['colspan','rowspan']){
         const n=node.getAttribute(key);
@@ -1420,7 +1431,7 @@ init();
 
 
   <!-- =====================================
-     KING NAVIGATION — V3.6.6
+     KING NAVIGATION — V3.6.7
 ===================================== -->
 
 <style>
@@ -1730,8 +1741,8 @@ window.addEventListener("hashchange",()=>{
 ===================================== */
 
 document.title=document.title.replace(
-  "V3.6.6",
-  "V3.6.6"
+  "V3.6.7",
+  "V3.6.7"
 );
 
 const versionHeader=
@@ -1741,8 +1752,8 @@ if(versionHeader){
 
   versionHeader.textContent=
     versionHeader.textContent.replace(
-      "V3.6.6",
-      "V3.6.6"
+      "V3.6.7",
+      "V3.6.7"
     );
 
 }
