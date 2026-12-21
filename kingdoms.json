@@ -82,7 +82,7 @@
   {
     "id": "per",
     "name": "เปอร์เซีย",
-    "ready": true
+    "ready": false
   },
   {
     "id": "mac",
