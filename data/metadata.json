@@ -1,0 +1,16 @@
+{
+  "authors": {
+    "nat": {
+      "name": "ณัฐเสกข์ นาคสิทธิ์",
+      "name_en": "Natthasake Naksit"
+    }
+  },
+  "pages": {
+    "moa/language": {
+      "author": "nat"
+    },
+    "moa/k/8": {
+      "author": "nat"
+    }
+  }
+}
