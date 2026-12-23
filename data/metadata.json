@@ -1,16 +1,26 @@
 {
   "authors": {
-    "nat": {
+    "000": {
       "name": "ณัฐเสกข์ นาคสิทธิ์",
       "name_en": "Natthasake Naksit"
+    },
+    "001": {
+      "name": "ชื่อผู้จัดทำคนที่สอง",
+      "name_en": "English Name"
     }
   },
+
+  
   "pages": {
     "moa/language": {
-      "author": "nat"
+      "author": "000",
+      "published": "2026-12-23",
+      "updated": "2026-12-23"
     },
     "moa/k/8": {
-      "author": "nat"
+      "author": "000",
+      "published": "2026-12-23",
+      "updated": "2026-12-23"
     }
   }
 }
