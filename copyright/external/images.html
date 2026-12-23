@@ -1,0 +1,735 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภาพ แผนที่ และภาพประกอบ | The Timeline</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Sarabun", system-ui, Tahoma, sans-serif;
+  background: #f5f3ee;
+  color: #253747;
+  line-height: 1.8;
+}
+
+header {
+  background: #192e40;
+  color: white;
+  padding: 25px 5%;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+header p {
+  margin: 4px 0 0;
+  color: #e4c58c;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
+}
+
+.breadcrumb {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #65717a;
+}
+
+a {
+  color: #245c77;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.content {
+  background: white;
+  border: 1px solid #dedbd2;
+  border-radius: 10px;
+  padding: 28px;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #192e40;
+  border-bottom: 1px solid #dedbd2;
+  padding-bottom: 12px;
+}
+
+h3 {
+  margin-top: 36px;
+  color: #192e40;
+  font-size: 21px;
+  border-bottom: 1px solid #dedbd2;
+  padding-bottom: 8px;
+  scroll-margin-top: 20px;
+}
+
+h4 {
+  margin-top: 24px;
+  margin-bottom: 12px;
+  color: #192e40;
+  font-size: 18px;
+}
+
+.content p {
+  text-align: justify;
+  text-align-last: left;
+  margin: 12px 0;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #65717a;
+  margin-bottom: 24px;
+}
+
+.toc {
+  background: #faf9f6;
+  border: 1px solid #dedbd2;
+  border-radius: 7px;
+  padding: 18px 24px;
+  margin: 24px 0;
+}
+
+.toc ol {
+  margin: 8px 0;
+  padding-left: 25px;
+}
+
+li {
+  margin: 6px 0;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #dedbd2;
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #192e40;
+  color: white;
+  font-weight: 600;
+}
+
+td:first-child {
+  font-weight: 600;
+  width: 38%;
+}
+
+tr:nth-child(even) {
+  background: #faf9f6;
+}
+
+.example {
+  background: #faf9f6;
+  border: 1px solid #dedbd2;
+  border-radius: 6px;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: center;
+  color: #65717a;
+  font-size: 14px;
+}
+
+.example div {
+  margin: 3px 0;
+}
+
+.note {
+  font-size: 14px;
+  color: #65717a;
+}
+
+.license-box {
+  background: #faf9f6;
+  border: 1px solid #dedbd2;
+  border-left: 4px solid #192e40;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin: 24px 0;
+}
+
+.updated {
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid #dedbd2;
+  font-size: 14px;
+  color: #65717a;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.back {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #dedbd2;
+  border-radius: 6px;
+  background: #faf9f6;
+}
+
+.back:hover {
+  background: #eee9de;
+  text-decoration: none;
+}
+
+footer {
+  padding: 20px;
+  text-align: center;
+  color: #65717a;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 12px;
+  }
+
+  .content {
+    padding: 18px;
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  h3 {
+    font-size: 19px;
+  }
+
+  h4 {
+    font-size: 17px;
+  }
+
+  table {
+    min-width: 550px;
+  }
+
+  th, td {
+    padding: 10px;
+  }
+
+  .example {
+    padding: 14px;
+  }
+
+  .license-box {
+    padding: 14px;
+  }
+}
+</style>
+</head>
+
+<body id="top">
+
+<header>
+  <h1>The Timeline</h1>
+  <p>ยุคสมัยในพระคัมภีร์</p>
+</header>
+
+<main>
+
+<div class="breadcrumb">
+  <a href="../../">หน้าหลัก</a>
+  &rsaquo;
+  <a href="../">เกี่ยวกับลิขสิทธิ์</a>
+  &rsaquo;
+  <a href="./">ลิขสิทธิ์ของบุคคลภายนอก</a>
+  &rsaquo;
+  ภาพ แผนที่ และภาพประกอบ
+</div>
+
+<article class="content">
+
+<h2>ภาพ แผนที่ และภาพประกอบ</h2>
+
+<div class="subtitle">
+  Images, Maps and Illustrations — Copyright and Licensing
+</div>
+
+<div class="toc">
+
+  <strong>สารบัญ</strong>
+
+  <ol>
+    <li>
+      <a href="#scope">
+        ขอบเขตของภาพและสื่อประกอบ
+      </a>
+    </li>
+
+    <li>
+      <a href="#attribution">
+        มาตรฐานการระบุแหล่งที่มาและลิขสิทธิ์
+      </a>
+    </li>
+
+    <li>
+      <a href="#licenses">
+        ประเภทลิขสิทธิ์และรูปแบบการระบุแหล่งที่มา
+      </a>
+    </li>
+
+    <li>
+      <a href="#policy">
+        เงื่อนไขการใช้งานและการสงวนสิทธิ์
+      </a>
+    </li>
+  </ol>
+
+</div>
+
+<!-- ========================================= -->
+<!-- 1. ขอบเขตของภาพและสื่อประกอบ -->
+<!-- ========================================= -->
+
+<h3 id="scope">
+  1. ขอบเขตของภาพและสื่อประกอบ
+</h3>
+
+<p>
+  โครงการ The Timeline – ยุคสมัยในพระคัมภีร์
+  นำภาพถ่าย ภาพวาด แผนที่ ภาพประกอบ
+  ภาพจำลอง และสื่อทัศนศิลป์ประเภทต่าง ๆ
+  มาใช้ประกอบการนำเสนอเนื้อหาทางพระคัมภีร์
+  ประวัติศาสตร์ โบราณคดี และภาษาศาสตร์
+  โดยครอบคลุมทั้งภาพจากแหล่งข้อมูลภายนอก
+  ภาพที่ได้รับอนุเคราะห์ ภาพที่ได้รับการว่าจ้าง
+  และภาพที่สร้างขึ้นด้วยปัญญาประดิษฐ์
+</p>
+
+<p>
+  สำหรับภาพและสื่อประกอบที่โครงการถือครองลิขสิทธิ์เอง
+  ให้เป็นไปตามรายละเอียดที่ระบุไว้ในหน้า
+  <a href="../own/">ลิขสิทธิ์ที่โครงการถือครอง</a>
+</p>
+
+<!-- ========================================= -->
+<!-- 2. มาตรฐานการระบุแหล่งที่มาและลิขสิทธิ์ -->
+<!-- ========================================= -->
+
+<h3 id="attribution">
+  2. มาตรฐานการระบุแหล่งที่มาและลิขสิทธิ์
+</h3>
+
+<p>
+  โครงการกำหนดให้ภาพที่นำมาจากแหล่งข้อมูลภายนอก
+  มีข้อความกำกับใต้ภาพ
+  โดยระบุชื่อภาพหรือรายละเอียดของภาพ
+  แหล่งที่มา และประเภทลิขสิทธิ์
+  หรือสัญญาอนุญาตที่เกี่ยวข้อง
+  ตามรูปแบบดังต่อไปนี้
+</p>
+
+<div class="example">
+
+  <div>ชื่อภาพและรายละเอียดของภาพ</div>
+
+  <div>/ที่มา: แหล่งที่มา (ประเภทลิขสิทธิ์)</div>
+
+</div>
+
+<p>
+  ในกรณีที่เจ้าของลิขสิทธิ์หรือสัญญาอนุญาต
+  กำหนดให้ระบุชื่อผู้สร้างสรรค์
+  เจ้าของสิทธิ์ ประกาศลิขสิทธิ์
+  ข้อความระบุเครดิต ลิงก์ไปยังแหล่งต้นฉบับ
+  ลิงก์สัญญาอนุญาต
+  หรือรายละเอียดเกี่ยวกับการดัดแปลงภาพ
+  โครงการจะระบุข้อมูลเพิ่มเติม
+  ตามเงื่อนไขที่กำหนด
+</p>
+
+<p>
+  รายละเอียดการอ้างอิงแหล่งที่มาของภาพฉบับเต็ม
+  จะปรากฏในส่วนเอกสารอ้างอิง
+  ท้ายหน้าเนื้อหาที่เกี่ยวข้อง
+  โดยใช้รูปแบบการอ้างอิงตามมาตรฐาน
+  APA ฉบับที่ 7 (APA 7th Edition)
+  ทั้งนี้ การอ้างอิงตามมาตรฐานดังกล่าว
+  มิได้ใช้ทดแทนการระบุเครดิต
+  ตามข้อกำหนดของเจ้าของลิขสิทธิ์
+  หรือสัญญาอนุญาตต้นฉบับ
+</p>
+
+<!-- ========================================= -->
+<!-- 3. ประเภทลิขสิทธิ์และรูปแบบการระบุแหล่งที่มา -->
+<!-- ========================================= -->
+
+<h3 id="licenses">
+  3. ประเภทลิขสิทธิ์และรูปแบบการระบุแหล่งที่มา
+</h3>
+
+<p>
+  การระบุแหล่งที่มาและข้อมูลลิขสิทธิ์ของภาพ
+  จะพิจารณาตามสถานะลิขสิทธิ์
+  สัญญาอนุญาต
+  หรือขอบเขตการอนุญาตของภาพแต่ละรายการ
+  โดยมีรูปแบบพื้นฐานดังต่อไปนี้
+</p>
+
+<div class="table-scroll">
+
+<table>
+
+<thead>
+<tr>
+  <th>สถานะลิขสิทธิ์หรือสัญญาอนุญาต</th>
+  <th>รูปแบบข้อความกำกับภาพ</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+  <td>Public Domain</td>
+  <td>
+    /ที่มา: [แหล่งที่มา] (Public Domain)
+  </td>
+</tr>
+
+<tr>
+  <td>Creative Commons Zero (CC0)</td>
+  <td>
+    /ที่มา: [แหล่งที่มา] (CC0 1.0)
+  </td>
+</tr>
+
+<tr>
+  <td>Creative Commons Attribution (CC BY)</td>
+  <td>
+    /ที่มา: [แหล่งที่มา] (CC BY 4.0)
+  </td>
+</tr>
+
+<tr>
+  <td>Creative Commons Attribution-ShareAlike (CC BY-SA)</td>
+  <td>
+    /ที่มา: [แหล่งที่มา] (CC BY-SA 4.0)
+  </td>
+</tr>
+
+<tr>
+  <td>Creative Commons Attribution-NonCommercial (CC BY-NC)</td>
+  <td>
+    /ที่มา: [แหล่งที่มา] (CC BY-NC 4.0)
+  </td>
+</tr>
+
+<tr>
+  <td>Creative Commons Attribution-NoDerivatives (CC BY-ND)</td>
+  <td>
+    /ที่มา: [แหล่งที่มา] (CC BY-ND 4.0)
+  </td>
+</tr>
+
+<tr>
+  <td>
+    Creative Commons Attribution-NonCommercial-ShareAlike
+    (CC BY-NC-SA)
+  </td>
+  <td>
+    /ที่มา: [แหล่งที่มา] (CC BY-NC-SA 4.0)
+  </td>
+</tr>
+
+<tr>
+  <td>
+    Creative Commons Attribution-NonCommercial-NoDerivatives
+    (CC BY-NC-ND)
+  </td>
+  <td>
+    /ที่มา: [แหล่งที่มา] (CC BY-NC-ND 4.0)
+  </td>
+</tr>
+
+<tr>
+  <td>All Rights Reserved</td>
+  <td>
+    /ที่มา: [แหล่งที่มา] (All Rights Reserved)
+    <br>
+    พร้อมระบุข้อมูลการอนุญาต
+    หรือฐานทางกฎหมายที่เกี่ยวข้องตามความเหมาะสม
+  </td>
+</tr>
+
+<tr>
+  <td>สัญญาอนุญาตเฉพาะ (Custom License)</td>
+  <td>
+    /ที่มา: [แหล่งที่มา] ([ชื่อสัญญาอนุญาต])
+    <br>
+    พร้อมข้อความระบุเครดิตตามข้อกำหนดของเจ้าของสิทธิ์
+  </td>
+</tr>
+
+<tr>
+  <td>ภาพที่ได้รับอนุญาตโดยตรง</td>
+  <td>
+    /ที่มา: [แหล่งที่มา] (เผยแพร่โดยได้รับอนุญาต)
+  </td>
+</tr>
+
+<tr>
+  <td>ภาพที่ได้รับอนุเคราะห์</td>
+  <td>
+    /อนุเคราะห์ภาพโดย: [ชื่อบุคคลหรือหน่วยงาน]
+    ([สถานะลิขสิทธิ์หรือเงื่อนไขการอนุญาต])
+  </td>
+</tr>
+
+<tr>
+  <td>ภาพที่ได้รับการว่าจ้าง</td>
+  <td>
+    /ภาพโดย: [ชื่อผู้สร้างสรรค์]
+    ([สถานะลิขสิทธิ์ตามกฎหมายและข้อตกลง])
+  </td>
+</tr>
+
+<tr>
+  <td>ภาพที่สร้างด้วยปัญญาประดิษฐ์ (AI)</td>
+  <td>
+    /ภาพประกอบที่สร้างด้วยปัญญาประดิษฐ์
+    <br>
+    หรือ
+    <br>
+    /ภาพจำลองที่สร้างด้วยปัญญาประดิษฐ์
+  </td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<p class="note">
+  <strong>หมายเหตุ:</strong>
+  เลขฉบับของสัญญาอนุญาต Creative Commons
+  ที่ปรากฏในตารางเป็นเพียงตัวอย่าง
+  การระบุลิขสิทธิ์ของภาพแต่ละรายการ
+  จะใช้ประเภทและเลขฉบับของสัญญาอนุญาตต้นฉบับจริง
+  พร้อมระบุชื่อผู้สร้างสรรค์ ลิงก์สัญญาอนุญาต
+  และข้อมูลอื่น ๆ ตามที่สัญญาอนุญาตกำหนด
+</p>
+
+<p>
+  สำหรับภาพที่อยู่ภายใต้สัญญาอนุญาต Creative Commons
+  โครงการจะปฏิบัติตามเงื่อนไขเกี่ยวกับการระบุเครดิต
+  การใช้งานที่ไม่ใช่เชิงพาณิชย์
+  การเผยแพร่ฉบับดัดแปลง
+  และการใช้สัญญาอนุญาตแบบเดียวกัน
+  ตามประเภทและฉบับของสัญญาอนุญาตที่เกี่ยวข้อง
+</p>
+
+<p>
+  สำหรับภาพที่ได้รับอนุเคราะห์หรือได้รับการว่าจ้าง
+  การนำภาพมาใช้จะเป็นไปตามกฎหมาย
+  ขอบเขตการอนุญาต
+  และข้อตกลงระหว่างโครงการกับเจ้าของสิทธิ์
+  ส่วนภาพที่สร้างด้วยปัญญาประดิษฐ์
+  จะมีข้อความกำกับเพื่อแยกออกจากภาพถ่ายหลักฐานจริง
+  และจะคำนึงถึงสิทธิ์ของเจ้าของภาพต้นทาง
+  หากมีการนำภาพของบุคคลภายนอกมาใช้ประกอบการสร้างภาพ
+</p>
+
+<p>
+  ภาพที่ไม่สามารถตรวจสอบสถานะลิขสิทธิ์
+  หรือขอบเขตการอนุญาตได้
+  จะไม่นำมาเผยแพร่จนกว่าจะสามารถตรวจสอบสิทธิ์
+  ได้อย่างเหมาะสม
+  หรือมีฐานทางกฎหมายรองรับการใช้งาน
+</p>
+
+<h4>ตัวอย่างรูปแบบการระบุแหล่งที่มา</h4>
+
+<div class="example">
+
+  <div>
+    จารึกเอลเครัก (El-Kerak Inscription)
+    หมายเลขทะเบียน J 6807
+  </div>
+
+  <div>
+    /ที่มา: Wikimedia Commons (Public Domain)
+  </div>
+
+</div>
+
+<div class="example">
+
+  <div>[ชื่อโบราณวัตถุและรายละเอียด]</div>
+
+  <div>
+    /ที่มา: [ชื่อผู้ถ่ายภาพ], Wikimedia Commons
+    (CC BY-SA 4.0)
+  </div>
+
+</div>
+
+<div class="example">
+
+  <div>[ชื่อภาพประกอบจากเอกสารวิชาการ]</div>
+
+  <div>
+    /ที่มา: [ชื่อผู้แต่งและปีที่เผยแพร่]
+    (เผยแพร่โดยได้รับอนุญาต)
+  </div>
+
+</div>
+
+<p class="note">
+  ตัวอย่างข้างต้นแสดงรูปแบบข้อความกำกับภาพ
+  โดยรายละเอียดการอ้างอิงฉบับเต็ม
+  และข้อมูลลิขสิทธิ์เพิ่มเติมตามข้อกำหนด
+  จะปรากฏในหน้าเนื้อหาที่เกี่ยวข้อง
+</p>
+
+<p>
+  สามารถศึกษารายละเอียดเพิ่มเติมเกี่ยวกับ
+  สัญญาอนุญาต Creative Commons ได้ที่
+  <a href="https://creativecommons.org/share-your-work/cclicenses/"
+     target="_blank" rel="noopener noreferrer">
+    Creative Commons
+  </a>
+</p>
+
+<!-- ========================================= -->
+<!-- 4. เงื่อนไขการใช้งานและการสงวนสิทธิ์ -->
+<!-- ========================================= -->
+
+<h3 id="policy">
+  4. เงื่อนไขการใช้งานและการสงวนสิทธิ์
+</h3>
+
+<p>
+  โครงการนำภาพ แผนที่ และภาพประกอบมาใช้
+  เพื่อวัตถุประสงค์ทางวิชาการ การศึกษา
+  และการเผยแพร่องค์ความรู้
+  โดยมิได้มุ่งประโยชน์เชิงพาณิชย์
+  การนำภาพมาใช้ การดัดแปลง และการเผยแพร่
+  จะดำเนินการภายใต้ขอบเขตที่กฎหมาย
+  และสัญญาอนุญาตของเจ้าของสิทธิ์กำหนด
+  ทั้งนี้ การใช้งานเพื่อการศึกษา
+  หรือการไม่มุ่งประโยชน์เชิงพาณิชย์
+  มิได้เป็นการยกเว้นข้อกำหนดด้านลิขสิทธิ์โดยอัตโนมัติ
+</p>
+
+<p>
+  ลิขสิทธิ์ในภาพและสื่อประกอบของบุคคลภายนอก
+  ยังคงเป็นของเจ้าของสิทธิ์แต่ละราย
+  โครงการมิได้อ้างความเป็นเจ้าของลิขสิทธิ์
+  ในผลงานดังกล่าว
+  ผู้ประสงค์จะนำภาพไปใช้งานต่อ
+  จะต้องตรวจสอบและปฏิบัติตามเงื่อนไข
+  ของสัญญาอนุญาตต้นฉบับ
+  โดยให้ยึดถือข้อกำหนดของเจ้าของสิทธิ์
+  และกฎหมายที่เกี่ยวข้องเป็นหลัก
+  โครงการมิได้ให้สิทธิ์เพิ่มเติม
+  หรือจำกัดสิทธิ์ที่ผู้ใช้งานได้รับ
+  จากสัญญาอนุญาตต้นฉบับ
+</p>
+
+<p>
+  หากเจ้าของสิทธิ์หรือผู้เกี่ยวข้องพบข้อผิดพลาด
+  เกี่ยวกับการนำภาพมาใช้
+  การระบุแหล่งที่มา
+  หรือข้อมูลลิขสิทธิ์
+  สามารถติดต่อคณะผู้จัดทำ
+  เพื่อให้โครงการตรวจสอบ แก้ไข
+  หรือระงับการเผยแพร่ตามความเหมาะสม
+</p>
+
+<!-- ช่องทางติดต่อ -->
+
+<div class="license-box">
+
+  <strong>ติดต่อเกี่ยวกับลิขสิทธิ์</strong>
+
+  <p>
+    เจ้าของสิทธิ์หรือผู้เกี่ยวข้องสามารถส่งคำชี้แจง
+    ข้อเสนอแนะ หรือข้อทักท้วง
+    ผ่านช่องทางติดต่อคณะผู้จัดทำโครงการ
+  </p>
+
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSduMxivP9gZAp257Ei76_xIWCRR3F8sQshZ_KTsOWBaQa-mFw/viewform"
+     target="_blank" rel="noopener noreferrer">
+    ติดต่อคณะผู้จัดทำ
+  </a>
+
+</div>
+
+<div class="updated">
+  ปรับปรุงล่าสุด: 23 ธันวาคม ค.ศ. 2026
+</div>
+
+<div class="navigation">
+
+  <a class="back" href="./">
+    &larr; กลับไปหน้าลิขสิทธิ์ของบุคคลภายนอก
+  </a>
+
+  <a class="back" href="../">
+    เกี่ยวกับลิขสิทธิ์
+  </a>
+
+  <a class="back" href="#top">
+    &uarr; กลับขึ้นด้านบน
+  </a>
+
+</div>
+
+</article>
+
+</main>
+
+<footer>
+ฉบับร่างเพื่อการตรวจสอบทางวิชาการ · ผู้จัดทำตารางต้นฉบับ: ผป. บุญศรี กฤษณกาญจน์<br>
+อนุเคราะห์ข้อมูลโดย: คุณศุภพงศ์ กฤษณกาญจน์<br>
+หัวหน้าโครงการ: ณัฐเสกข์ นาคสิทธิ์<br>
+  <a href="../">กลับสู่หน้าหลัก</a>
+</footer>
+
+</body>
+</html>
