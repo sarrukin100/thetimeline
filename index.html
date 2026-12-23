@@ -259,10 +259,24 @@ const safeURL=s=>{
 
 let catalog=[],world={};
 let pageMetadata={authors:{},pages:{}};
+function metadataDate(value){
+  if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return "";
+  const date=new Date(value+"T00:00:00Z");
+  if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==value)return "";
+  const months=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+  return `${date.getUTCDate()} ${months[date.getUTCMonth()]} ค.ศ. ${date.getUTCFullYear()}`;
+}
 function pageCredit(key){
-  const entry=pageMetadata.pages?.[key];
-  const author=pageMetadata.authors?.[entry?.author];
-  return author?.name ? `<div class="muted" style="border-top:1px solid #dedbd2;margin-top:24px;padding-top:12px">ผู้จัดทำ: ${esc(author.name)}</div>` : "";
+  const entry=pageMetadata?.pages?.[key];
+  if(!entry)return "";
+  const author=pageMetadata?.authors?.[entry.author];
+  const published=metadataDate(entry.published);
+  const updated=metadataDate(entry.updated);
+  const lines=[];
+  if(author?.name)lines.push(`ผู้จัดทำ: ${esc(author.name)}`);
+  if(published)lines.push(`เผยแพร่ครั้งแรก: ${esc(published)}`);
+  if(updated)lines.push(`ปรับปรุงล่าสุด: ${esc(updated)}`);
+  return lines.length ? `<div class="muted" style="border-top:1px solid #dedbd2;margin-top:24px;padding-top:12px">${lines.join("<br>")}</div>` : "";
 }
 let selected=[];
 let zoom=10;
@@ -1266,7 +1280,7 @@ function render(){
 
         +
 
-        grid(w.records.k.map(r=>link(id,"k",r)))
+        grid(w.records.k.map(r=>link(id,"k",r)))+pageCredit(id)
 
       );
 
@@ -1282,7 +1296,7 @@ function render(){
 
         .sort((a,b)=>overviewOrder(a)-overviewOrder(b));
 
-      b+=sec("ข้อมูลทั่วไป — "+w.name,articleRows(rows));
+      b+=sec("ข้อมูลทั่วไป — "+w.name,articleRows(rows)+pageCredit(`${id}/o`));
 
     }
 
@@ -1306,7 +1320,7 @@ function render(){
         overviewCategory(r)==="religion"
       );
 
-      b+=sec("ศาสนา — "+w.name,articleRows(rows));
+      b+=sec("ศาสนา — "+w.name,articleRows(rows)+pageCredit(`${id}/religion`));
 
     }
 
@@ -1341,7 +1355,7 @@ function render(){
 
         +
 
-        articleRows(w.records.r)
+        articleRows(w.records.r)+pageCredit(`${id}/sources`)
 
       );
 
@@ -1359,9 +1373,9 @@ function render(){
 
           T[t],
 
-          w.records[t].length
+          (w.records[t].length
             ?grid(w.records[t].map(r=>link(id,t,r)))
-            :'<p class="muted">อยู่ระหว่างจัดทำข้อมูล</p>'
+            :'<p class="muted">อยู่ระหว่างจัดทำข้อมูล</p>')+(!rid?pageCredit(`${id}/${t}`):"")
 
         );
 
