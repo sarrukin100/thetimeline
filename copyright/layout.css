@@ -1,0 +1,92 @@
+/* The Timeline — Main Website Layout V3.6.8 */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f3ee;
+  color: #253747;
+  font: 16px "Sarabun", system-ui, Tahoma, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  background: #192e40;
+  color: white;
+  padding: 28px 5vw;
+}
+
+header small {
+  color: #e4c58c;
+  letter-spacing: 2px;
+}
+
+header h1 {
+  margin: 8px 0;
+  font-size: 2em;
+}
+
+main {
+  max-width: 1500px;
+  margin: auto;
+  padding: 24px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+a {
+  color: #245c77;
+}
+
+nav a {
+  display: inline-block;
+  padding: 9px 13px;
+  border: 1px solid #c7cdd0;
+  border-radius: 7px;
+  background: white;
+  color: #245c77;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: #e8e2d4;
+  text-decoration: none;
+}
+
+section,
+.content {
+  background: white;
+  border: 1px solid #dedbd2;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+footer {
+  padding: 20px;
+  text-align: center;
+  color: #65717a;
+  font-size: 16px;
+}
+
+@media(max-width:700px) {
+  main {
+    padding: 12px;
+  }
+
+  section,
+  .content {
+    padding: 16px;
+  }
+}
