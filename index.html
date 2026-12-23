@@ -196,7 +196,7 @@ hr{
 <main id="main"></main>
 
 <footer>
-ฉบับร่างเพื่อการตรวจสอบทางวิชาการ · ผู้จัดทำตารางต้นฉบับ: ผป. บุญศรี กฤษณกาญจน์<br>
+ฉบับร่างเพื่อการตรวจสอบทางวิชาการ · จัดทำตารางต้นฉบับ: ผป. บุญศรี กฤษณกาญจน์<br>
 อนุเคราะห์ข้อมูลโดย: คุณศุภพงศ์ กฤษณกาญจน์<br>
 หัวหน้าโครงการ: ณัฐเสกข์ นาคสิทธิ์
 </footer>
@@ -215,7 +215,7 @@ const F={
 const T={
   k:"กษัตริย์",
   e:"เหตุการณ์",
-  p:"บุคคล / ผู้เผยพระวจนะ",
+  p:"บุคคล / เผยพระวจนะ",
   a:"หลักฐาน",
   r:"อ้างอิง",
   o:"ข้อมูลทั่วไป"
@@ -226,7 +226,7 @@ const mainTabs=[
   ["","ไทม์ไลน์"],
   ["k","กษัตริย์"],
   ["e","เหตุการณ์"],
-  ["p","บุคคล / ผู้เผยพระวจนะ"],
+  ["p","บุคคล / เผยพระวจนะ"],
   ["language","ภาษา"],
   ["religion","ศาสนา"],
   ["sources","หลักฐานและอ้างอิง"]
@@ -273,7 +273,7 @@ function pageCredit(key){
   const published=metadataDate(entry.published);
   const updated=metadataDate(entry.updated);
   const lines=[];
-  if(author?.name)lines.push(`ผู้จัดทำ: ${esc(author.name)}`);
+  if(author?.name)lines.push(`ผู้เขียน: ${esc(author.name)}`);
   if(published)lines.push(`เผยแพร่ครั้งแรก: ${esc(published)}`);
   if(updated)lines.push(`ปรับปรุงล่าสุด: ${esc(updated)}`);
   return lines.length ? `<div class="muted" style="border-top:1px solid #dedbd2;margin-top:24px;padding-top:12px">${lines.join("<br>")}</div>` : "";
