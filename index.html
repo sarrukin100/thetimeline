@@ -258,6 +258,12 @@ const safeURL=s=>{
 };
 
 let catalog=[],world={};
+let pageMetadata={authors:{},pages:{}};
+function pageCredit(key){
+  const entry=pageMetadata.pages?.[key];
+  const author=pageMetadata.authors?.[entry?.author];
+  return author?.name ? `<div class="muted" style="border-top:1px solid #dedbd2;margin-top:24px;padding-top:12px">ผู้จัดทำ: ${esc(author.name)}</div>` : "";
+}
 let selected=[];
 let zoom=10;
 
@@ -290,6 +296,10 @@ async function init(){
     if(!response.ok)throw Error(response.status);
 
     catalog=await response.json();
+    try {
+      const meta=await fetch("data/metadata.json",{cache:"no-cache"});
+      if(meta.ok) pageMetadata=await meta.json();
+    } catch(e) { console.warn("Metadata unavailable",e); }
 
     await Promise.all(catalog.map(async c=>{
       try{
@@ -1141,7 +1151,7 @@ function recordDetail(id,t,rid,r){
 
     +
 
-    grid([...new Set(rel.filter(Boolean))])
+    grid([...new Set(rel.filter(Boolean))])+pageCredit(`${id}/${t}/${rid}`)
 
   );
 }
@@ -1284,7 +1294,7 @@ function render(){
         overviewCategory(r)==="language"
       );
 
-      b+=sec("ภาษา — "+w.name,articleRows(rows));
+      b+=sec("ภาษา — "+w.name,articleRows(rows)+pageCredit(`${id}/language`));
 
     }
 
