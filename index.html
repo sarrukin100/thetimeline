@@ -1623,6 +1623,10 @@ init();
   direction: rtl;
   text-align: right !important;
 }
+  .semitic-sign {
+  font-size: 1.5em;
+  line-height: 0;
+}
 
 </style>
 
@@ -1825,5 +1829,52 @@ if(versionHeader){
 }
 
 </script>
+  function enlargeSemiticSigns() {
+  const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT
+  );
+
+  const nodes = [];
+
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+
+    if (
+      /[ʾʿ]/.test(node.nodeValue) &&
+      !node.parentElement.closest(
+        "script, style, textarea, .semitic-sign"
+      )
+    ) {
+      nodes.push(node);
+    }
+  }
+
+  nodes.forEach(node => {
+    const fragment = document.createDocumentFragment();
+
+    node.nodeValue.split(/([ʾʿ])/).forEach(part => {
+      if (/^[ʾʿ]$/.test(part)) {
+        const span = document.createElement("span");
+        span.className = "semitic-sign";
+        span.textContent = part;
+        fragment.appendChild(span);
+      } else {
+        fragment.appendChild(document.createTextNode(part));
+      }
+    });
+
+    node.replaceWith(fragment);
+  });
+}
+
+const observer = new MutationObserver(enlargeSemiticSigns);
+
+observer.observe(document.body, {
+  childList: true,
+  subtree: true
+});
+
+enlargeSemiticSigns();
 </body>
 </html>
