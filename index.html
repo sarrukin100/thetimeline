@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.8</title>
+<title>The Timeline - ยุคสมัยในพระคัมภีร์ V3.6.9</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,7 +188,7 @@ hr{
 <body>
 
 <header>
-<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.8</small>
+<small>BIBLICAL & ANCIENT WORLD HISTORY · V3.6.9</small>
 <h1>The Timeline - ยุคสมัยในพระคัมภีร์</h1>
 <div id="subtitle"></div>
 </header>
@@ -897,8 +897,12 @@ function overviewOrder(r){
   return 50;
 }
 
+function semiticText(value){
+  return esc(value).replace(/[ʾʿ]/g, c=>`<span class="semitic-sign">${c}</span>`);
+}
+
 function inlineFormat(value){
-  return esc(value).replace(/\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g,
+  return semiticText(value).replace(/\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g,
     (_,bold,italic)=>bold!==undefined?`<strong>${bold}</strong>`:`<em>${italic}</em>`);
 }
 
@@ -957,11 +961,16 @@ function safeArticleTable(raw){
   const isInscription=Array.from(table.rows).some(row=>Array.from(row.cells).some(cell=>cell.colSpan>1)) && !isReference;
   const tableClass="articleTable"+(isReference?" bibleReferenceTable":isInscription?" inscriptionTable":"");
   function clean(node){
-    if(node.nodeType===3)return esc(node.textContent);
+    if(node.nodeType===3)return semiticText(node.textContent);
     if(node.nodeType!==1||!allowed.has(node.tagName))return '';
     const tag=node.tagName.toLowerCase();
     let attrs=tag==='table'?` class="${tableClass}"`:'';
+    if(tag==='td'||tag==='th'||tag==='bdi'){
+      const dir=node.getAttribute('dir');
+      if(['rtl','ltr','auto'].includes(dir))attrs+=` dir="${dir}"`;
+    }
     if(tag==='td'||tag==='th'){
+      if(!node.hasAttribute('dir') && /[\u{10900}-\u{1091F}]/u.test(node.textContent))attrs+=' dir="rtl"';
       for(const key of ['colspan','rowspan']){
         const n=node.getAttribute(key);
         if(n&&/^\d{1,2}$/.test(n)&&+n>=1&&+n<=50)attrs+=` ${key}="${+n}"`;
@@ -1493,7 +1502,7 @@ init();
 
 
   <!-- =====================================
-     KING NAVIGATION — V3.6.8
+     KING NAVIGATION — V3.6.9
 ===================================== -->
 
 <style>
@@ -1624,7 +1633,9 @@ init();
   text-align: right !important;
 }
   .semitic-sign {
-  font-size: 1.5em;
+  font-family: "Times New Roman", serif;
+  font-size: 1.8em;
+  font-style: normal;
   line-height: 0;
 }
 
@@ -1698,183 +1709,4 @@ function kingRecordNavigation(id,rid){
        href="#${esc(id)}/k/${esc(next.id)}"
        rel="next">
 
-      <span class="kingNavLabel">
-        กษัตริย์องค์ถัดไป →
-      </span>
-
-      <span class="kingNavName">
-        ${esc(title("k",next))}
-      </span>
-
-      <span class="kingNavEnglish">
-        ${esc(next.v[1]||"")}
-      </span>
-
-    </a>
-
-  `:`
-
-    <div class="kingNavNext kingNavDisabled">
-
-      <span class="kingNavLabel">
-        กษัตริย์องค์ถัดไป →
-      </span>
-
-      <span class="kingNavName">
-        ไม่มีข้อมูลถัดไป
-      </span>
-
-    </div>
-
-  `;
-
-  return `
-
-    <nav class="kingRecordNav"
-         aria-label="ลำดับกษัตริย์">
-
-      ${previousButton}
-
-      <a class="kingNavHome"
-         href="#${esc(id)}">
-
-        <span class="kingNavLabel">
-          ↑ กลับสู่อาณาจักร
-        </span>
-
-        <span class="kingNavName">
-          ${esc(w.name)}
-        </span>
-
-        <span class="kingNavEnglish">
-          ไทม์ไลน์
-        </span>
-
-      </a>
-
-      ${nextButton}
-
-    </nav>
-
-  `;
-
-}
-
-
-/* =====================================
-   เชื่อมระบบใหม่กับหน้า King เดิม
-===================================== */
-
-const originalRecordDetail=recordDetail;
-
-recordDetail=function(id,t,rid,r){
-
-  const content=originalRecordDetail(
-    id,t,rid,r
-  );
-
-  if(t!=="k")return content;
-
-  return content.replace(
-    /<\/section>\s*$/,
-    ()=>kingRecordNavigation(id,rid)
-      +"</section>"
-  );
-
-};
-
-
-/* =====================================
-   เลื่อนขึ้นด้านบนเมื่อเปลี่ยนหน้า
-===================================== */
-
-window.addEventListener("hashchange",()=>{
-
-  const [id,t,rid]=
-    location.hash.slice(1).split("/");
-
-  if(id==="contact"||(world[id]&&t==="k"&&rid)){
-
-    window.scrollTo({
-      top:0,
-      left:0,
-      behavior:"instant"
-    });
-
-  }
-
-});
-
-
-/* =====================================
-   อัปเดตเลขเวอร์ชัน
-===================================== */
-
-document.title=document.title.replace(
-  "V3.6.8",
-  "V3.6.8"
-);
-
-const versionHeader=
-  document.querySelector("header small");
-
-if(versionHeader){
-
-  versionHeader.textContent=
-    versionHeader.textContent.replace(
-      "V3.6.8",
-      "V3.6.8"
-    );
-
-}
-
-</script>
-  function enlargeSemiticSigns() {
-  const walker = document.createTreeWalker(
-    document.body,
-    NodeFilter.SHOW_TEXT
-  );
-
-  const nodes = [];
-
-  while (walker.nextNode()) {
-    const node = walker.currentNode;
-
-    if (
-      /[ʾʿ]/.test(node.nodeValue) &&
-      !node.parentElement.closest(
-        "script, style, textarea, .semitic-sign"
-      )
-    ) {
-      nodes.push(node);
-    }
-  }
-
-  nodes.forEach(node => {
-    const fragment = document.createDocumentFragment();
-
-    node.nodeValue.split(/([ʾʿ])/).forEach(part => {
-      if (/^[ʾʿ]$/.test(part)) {
-        const span = document.createElement("span");
-        span.className = "semitic-sign";
-        span.textContent = part;
-        fragment.appendChild(span);
-      } else {
-        fragment.appendChild(document.createTextNode(part));
-      }
-    });
-
-    node.replaceWith(fragment);
-  });
-}
-
-const observer = new MutationObserver(enlargeSemiticSigns);
-
-observer.observe(document.body, {
-  childList: true,
-  subtree: true
-});
-
-enlargeSemiticSigns();
-</body>
-</html>
+      <s
