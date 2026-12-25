@@ -111,6 +111,13 @@ svg a:hover text{text-decoration:underline}
   margin:0 0 .35em;
 }
 .articleEntry strong, .recordText strong{font-weight:700;color:#192e40}
+
+.author-note{
+  font-size:0.85em;
+  color:#666666;
+  font-weight:400;
+  line-height:1.6;
+}
 .articleEntry .subheading, .recordText .subheading{margin-top:1em;text-align:start}
 .articleEntry .paragraphGap, .recordText .paragraphGap{margin-top:1em}
 .recordText{margin:1em 0}
@@ -902,8 +909,11 @@ function semiticText(value){
 }
 
 function inlineFormat(value){
-  return semiticText(value).replace(/\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g,
-    (_,bold,italic)=>bold!==undefined?`<strong>${bold}</strong>`:`<em>${italic}</em>`);
+  return semiticText(value)
+    .replace(/\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g,
+      (_,bold,italic)=>bold!==undefined?`<strong>${bold}</strong>`:`<em>${italic}</em>`)
+    .replace(/\[note\]([\s\S]*?)\[\/note\]/g,
+      (_,note)=>`<span class="author-note">${note}</span>`);
 }
 
 function tableCells(line){
