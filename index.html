@@ -923,6 +923,21 @@ function tableCells(line){
   if(text.endsWith("|")&&!text.endsWith("\\|"))text=text.slice(0,-1);
   return text.split(/(?<!\\)\|/).map(cell=>cell.trim().replace(/\\\|/g,"|"));
 }
+  function inlineFormat(value){
+  return semiticText(value)
+    .replace(/\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g,
+      (_,bold,italic)=>bold!==undefined?`<strong>${bold}</strong>`:`<em>${italic}</em>`)
+    .replace(/\[note\]([\s\S]*?)\[\/note\]/g,
+      (_,note)=>`<span class="author-note">${note}</span>`)
+    .replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g,
+      (match,label,url)=>{
+        const decoded=url.replace(/&amp;/g,"&");
+        const href=safeURL(decoded);
+        return href
+          ? `<a href="${esc(decoded.startsWith("#")?decoded:href)}">${label}</a>`
+          : match;
+      });
+}
 
 function markdownArticleText(value){
   const lines=String(value??"").replace(/\r\n?/g,"\n").split("\n");
