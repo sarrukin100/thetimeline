@@ -913,21 +913,6 @@ function inlineFormat(value){
     .replace(/\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g,
       (_,bold,italic)=>bold!==undefined?`<strong>${bold}</strong>`:`<em>${italic}</em>`)
     .replace(/\[note\]([\s\S]*?)\[\/note\]/g,
-      (_,note)=>`<span class="author-note">${note}</span>`);
-}
-
-function tableCells(line){
-  let text=line.trim();
-  if(!text.includes("|"))return null;
-  if(text.startsWith("|"))text=text.slice(1);
-  if(text.endsWith("|")&&!text.endsWith("\\|"))text=text.slice(0,-1);
-  return text.split(/(?<!\\)\|/).map(cell=>cell.trim().replace(/\\\|/g,"|"));
-}
-  function inlineFormat(value){
-  return semiticText(value)
-    .replace(/\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g,
-      (_,bold,italic)=>bold!==undefined?`<strong>${bold}</strong>`:`<em>${italic}</em>`)
-    .replace(/\[note\]([\s\S]*?)\[\/note\]/g,
       (_,note)=>`<span class="author-note">${note}</span>`)
     .replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g,
       (match,label,url)=>{
@@ -937,6 +922,14 @@ function tableCells(line){
           ? `<a href="${esc(decoded.startsWith("#")?decoded:href)}">${label}</a>`
           : match;
       });
+}
+
+function tableCells(line){
+  let text=line.trim();
+  if(!text.includes("|"))return null;
+  if(text.startsWith("|"))text=text.slice(1);
+  if(text.endsWith("|")&&!text.endsWith("\\|"))text=text.slice(0,-1);
+  return text.split(/(?<!\\)\|/).map(cell=>cell.trim().replace(/\\\|/g,"|"));
 }
 
 function markdownArticleText(value){
