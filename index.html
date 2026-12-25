@@ -1175,6 +1175,7 @@ function recordDetail(id,t,rid,r){
     +
 
     grid([...new Set(rel.filter(Boolean))])+pageCredit(`${id}/${t}/${rid}`)
+    +(t==="k"?kingRecordNavigation(id,rid):"")
 
   );
 }
@@ -1496,6 +1497,90 @@ function render(){
 
 window.onhashchange=render;
 
+
+
+/* =====================================
+   ระบบนำทางกษัตริย์องค์ก่อนหน้า
+   และกษัตริย์องค์ถัดไป
+===================================== */
+
+function kingRecordNavigation(id,rid){
+
+  const w=world[id];
+
+  if(!w || !Array.isArray(w.records.k)){
+    return "";
+  }
+
+  const kings=w.records.k;
+
+  const index=kings.findIndex(
+    r=>r.id===rid
+  );
+
+  if(index<0)return "";
+
+  const previous=kings[index-1]||null;
+  const next=kings[index+1]||null;
+
+  const previousButton=previous?`
+
+    <a class="kingNavPrev"
+       href="#${esc(id)}/k/${esc(previous.id)}"
+       rel="prev">
+
+      <span class="kingNavLabel">
+        ← กษัตริย์องค์ก่อนหน้า
+      </span>
+
+      <span class="kingNavName">
+        ${esc(title("k",previous))}
+      </span>
+
+      <span class="kingNavEnglish">
+        ${esc(previous.v[1]||"")}
+      </span>
+
+    </a>
+
+  `:`
+
+    <div class="kingNavPrev kingNavDisabled">
+
+      <span class="kingNavLabel">
+        ← กษัตริย์องค์ก่อนหน้า
+      </span>
+
+      <span class="kingNavName">
+        ไม่มีข้อมูลก่อนหน้า
+      </span>
+
+    </div>
+
+  `;
+
+  const nextButton=next?`
+    <a class="kingNavNext" href="#${esc(id)}/k/${esc(next.id)}" rel="next">
+      <span class="kingNavLabel">กษัตริย์องค์ถัดไป →</span>
+      <span class="kingNavName">${esc(title("k",next))}</span>
+      <span class="kingNavEnglish">${esc(next.v[1]||"")}</span>
+    </a>
+  `:`
+    <div class="kingNavNext kingNavDisabled">
+      <span class="kingNavLabel">กษัตริย์องค์ถัดไป →</span>
+      <span class="kingNavName">ไม่มีข้อมูลถัดไป</span>
+    </div>
+  `;
+  return `<nav class="kingRecordNav" aria-label="ลำดับกษัตริย์">
+    ${previousButton}
+    <a class="kingNavHome" href="#${esc(id)}/k">
+      <span class="kingNavLabel">กลับไปยัง</span>
+      <span class="kingNavName">รายชื่อกษัตริย์</span>
+    </a>
+    ${nextButton}
+  </nav>`;
+}
+
 init();
 
 </script>
@@ -1683,72 +1768,6 @@ td:nth-child(4) {
   
 </style>
 
-<script>
 
-/* =====================================
-   ระบบนำทางกษัตริย์องค์ก่อนหน้า
-   และกษัตริย์องค์ถัดไป
-===================================== */
-
-function kingRecordNavigation(id,rid){
-
-  const w=world[id];
-
-  if(!w || !Array.isArray(w.records.k)){
-    return "";
-  }
-
-  const kings=w.records.k;
-
-  const index=kings.findIndex(
-    r=>r.id===rid
-  );
-
-  if(index<0)return "";
-
-  const previous=kings[index-1]||null;
-  const next=kings[index+1]||null;
-
-  const previousButton=previous?`
-
-    <a class="kingNavPrev"
-       href="#${esc(id)}/k/${esc(previous.id)}"
-       rel="prev">
-
-      <span class="kingNavLabel">
-        ← กษัตริย์องค์ก่อนหน้า
-      </span>
-
-      <span class="kingNavName">
-        ${esc(title("k",previous))}
-      </span>
-
-      <span class="kingNavEnglish">
-        ${esc(previous.v[1]||"")}
-      </span>
-
-    </a>
-
-  `:`
-
-    <div class="kingNavPrev kingNavDisabled">
-
-      <span class="kingNavLabel">
-        ← กษัตริย์องค์ก่อนหน้า
-      </span>
-
-      <span class="kingNavName">
-        ไม่มีข้อมูลก่อนหน้า
-      </span>
-
-    </div>
-
-  `;
-
-  const nextButton=next?`
-
-    <a class="kingNavNext"
-       href="#${esc(id)}/k/${esc(next.id)}"
-       rel="next">
-
-      <s
+</body>
+</html>
